@@ -31,20 +31,33 @@ export function Header() {
             <NavigationMenu>
               <NavigationMenuList>
                 {user.role === 'ADMIN' && (
-                  <>
-                    <NavigationMenuItem>
-                      <NavigationMenuLink asChild>
-                        <NavLinkAdapter to='/users'>Потребители</NavLinkAdapter>
-                      </NavigationMenuLink>
-                    </NavigationMenuItem>
-                    <NavigationMenuItem>
-                      <NavigationMenuLink asChild>
-                        <NavLinkAdapter to='/passports'>
-                          Паспорти
-                        </NavLinkAdapter>
-                      </NavigationMenuLink>
-                    </NavigationMenuItem>
-                  </>
+                  <NavigationMenuItem>
+                    <NavigationMenuLink asChild>
+                      <NavLinkAdapter to='/users'>Потребители</NavLinkAdapter>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                )}
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink asChild>
+                    <NavLinkAdapter to='/devices'>Устройства</NavLinkAdapter>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+
+                {(user.role === 'USER' || user.role === 'ADMIN') && (
+                  <NavigationMenuItem>
+                    <Button asChild variant='outline' size='sm'>
+                      <Link to='/devices/create'>Регистрирай устройство</Link>
+                    </Button>
+                  </NavigationMenuItem>
+                )}
+
+                {user.role === 'ADMIN' && (
+                  <NavigationMenuItem>
+                    <NavigationMenuLink asChild>
+                      <NavLinkAdapter to='/passports'>Паспорти</NavLinkAdapter>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
                 )}
               </NavigationMenuList>
             </NavigationMenu>

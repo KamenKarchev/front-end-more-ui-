@@ -10,7 +10,7 @@ import {
 import { Button } from '../ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from '../ui/field'
 import { Input } from '../ui/input'
-import { useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from './auth-provider'
 import { useEffect } from 'react'
 import useFetch from '~/lib/hooks/use-fetch.hook'
@@ -118,7 +118,7 @@ export function LoginForm() {
           )}
         </form>
       </CardContent>
-      <CardFooter>
+      <CardFooter className='flex flex-col gap-2'>
         <Field orientation='horizontal'>
           <Button
             className='w-full'
@@ -130,6 +130,15 @@ export function LoginForm() {
             Вход
           </Button>
         </Field>
+        <div className='text-center text-sm'>
+          <span>Нямате акаунт? </span>
+          <Link
+            to='/registration'
+            className='text-blue-600 hover:text-blue-800 underline'
+          >
+            Регистрирайте се
+          </Link>
+        </div>
       </CardFooter>
     </Card>
   )

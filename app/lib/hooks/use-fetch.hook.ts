@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth } from '~/components/auth/auth-provider'
 import { fetchApi } from '../api'
 import { ResponseError } from '~/models/response-errors/response-error'
+import { UnauthorizedError } from '~/models/response-errors/unauthorized-error'
 import { useNavigate } from 'react-router'
 import type { FetchMethod } from '~/models/fetch/fetch.models'
 
@@ -22,6 +23,9 @@ export default function useFetch<TData = unknown>() {
       body?: Record<string, unknown>,
       init?: RequestInit | undefined
     ) => {
+      // Debug logging to verify token is being used
+      console.log('useFetch - Making request with token:', token ? 'present' : 'missing', 'Method:', method, 'URL:', input)
+      
       isLoadingRef.current = true
       setIsLoading(true)
       setError(null)
@@ -39,6 +43,7 @@ export default function useFetch<TData = unknown>() {
       } catch (error) {
         if (error instanceof ResponseError) {
           if (error.getErrorType() === 'UNAUTHORIZED') {
+            console.warn('useFetch - Unauthorized error, redirecting to login')
             navigate('/login')
           }
 
